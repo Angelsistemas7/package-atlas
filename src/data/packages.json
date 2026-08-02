@@ -1,0 +1,304 @@
+[
+  {
+    "slug": "request-deprecated",
+    "title": "request / request-promise: deprecados, sin mantenimiento desde 2020",
+    "summary": "El cliente HTTP más usado del ecosistema Node quedó oficialmente deprecado por sus propios mantenedores; sigue apareciendo como dependencia transitiva en proyectos viejos.",
+    "description": "`request` fue durante años el cliente HTTP de facto en Node.js. Sus mantenedores lo deprecaron oficialmente en 2020 vía el issue #3142 de su propio repo, citando falta de tiempo para mantenerlo al nivel que el ecosistema necesita. `request-promise` (el wrapper con promesas) quedó deprecado por la misma razón, al depender directamente de `request`. Ninguno de los dos recibe fixes de seguridad activos — cualquier CVE nuevo que afecte a sus dependencias internas no será parcheado.",
+    "packageName": "request",
+    "ecosystem": "npm",
+    "status": "deprecated",
+    "statusMessage": "request has been deprecated, see https://github.com/request/request/issues/3142",
+    "replacement": ["axios", "node-fetch", "undici", "ky"],
+    "causes": [
+      "El proyecto sigue como dependencia directa en package.json de una app vieja.",
+      "Otra dependencia del proyecto (a menudo una librería de scraping o de integración con un servicio) trae request como dependencia transitiva sin que el equipo lo note."
+    ],
+    "solutions": [
+      {
+        "title": "Migrar a undici (si usas Node 18+)",
+        "detail": "undici es el cliente HTTP oficial del propio proyecto Node.js, ya incluido en el runtime desde Node 18 — es la opción con menos dependencias externas nuevas."
+      },
+      {
+        "title": "Migrar a axios o node-fetch si necesitas una API más simple",
+        "detail": "axios tiene la API más parecida a request en términos de interceptores y manejo de errores; node-fetch es más cercano al fetch() estándar del navegador."
+      },
+      {
+        "title": "Si es una dependencia transitiva, auditar con npm ls request",
+        "detail": "Identificar qué paquete directo la arrastra y ver si tiene una versión más nueva que ya no dependa de request."
+      }
+    ],
+    "affected": ["request (npm) todas las versiones", "request-promise (npm) todas las versiones"],
+    "tags": ["http-client", "nodejs", "deprecated"],
+    "sources": [
+      {
+        "type": "npm_registry",
+        "url": "https://www.npmjs.com/package/request",
+        "label": "npm registry — request (deprecated)"
+      },
+      {
+        "type": "issue",
+        "url": "https://github.com/request/request/issues/3142",
+        "label": "request/request#3142 — anuncio oficial de deprecación"
+      }
+    ]
+  },
+  {
+    "slug": "node-sass-deprecated",
+    "title": "node-sass: deprecado, falla al compilar en Node.js nuevos",
+    "summary": "node-sass depende de bindings nativos (libsass) que dejaron de mantenerse; falla al instalar en versiones recientes de Node por incompatibilidad de Node-API.",
+    "description": "`node-sass` envuelve `libsass` (la implementación en C++ de Sass) mediante bindings nativos compilados por versión de Node. Cuando libsass dejó de recibir actualizaciones, node-sass quedó atado a versiones específicas de Node — instalarlo en un Node.js más nuevo que el soportado por el binding falla en el paso de compilación nativa (node-gyp) o, si hay un binario prebuilt, simplemente no existe para esa versión. El propio equipo de Sass recomienda migrar a `sass` (Dart Sass), la implementación de referencia activa.",
+    "packageName": "node-sass",
+    "ecosystem": "npm",
+    "status": "deprecated",
+    "statusMessage": "Node Sass is no longer supported. Please use `sass` or `sass-embedded` instead.",
+    "replacement": ["sass", "sass-embedded"],
+    "causes": [
+      "El proyecto fija node-sass en package.json y se actualiza la versión de Node.js del entorno (CI, contenedor) sin actualizar node-sass en paralelo.",
+      "libsass, la dependencia nativa detrás de node-sass, dejó de recibir mantenimiento activo del lado de C++."
+    ],
+    "solutions": [
+      {
+        "title": "Migrar a sass (Dart Sass)",
+        "detail": "npm uninstall node-sass && npm install sass — la API de compilación es compatible en la gran mayoría de proyectos Webpack/Vite sin cambios adicionales, solo actualizar la referencia del loader (sass-loader ya soporta ambos)."
+      },
+      {
+        "title": "Si necesitas compilación embebida más rápida",
+        "detail": "sass-embedded usa un binario Dart nativo en vez de compilar Sass en JS puro, con mejor rendimiento que sass a cambio de un binario adicional por plataforma."
+      }
+    ],
+    "affected": ["node-sass (npm) todas las versiones"],
+    "tags": ["sass", "css", "nodejs", "deprecated", "build-tools"],
+    "sources": [
+      {
+        "type": "npm_registry",
+        "url": "https://www.npmjs.com/package/node-sass",
+        "label": "npm registry — node-sass (deprecated)"
+      },
+      {
+        "type": "official_doc",
+        "url": "https://sass-lang.com/dart-sass/",
+        "label": "sass-lang.com — Dart Sass, la implementación activa"
+      }
+    ]
+  },
+  {
+    "slug": "istanbul-legacy-deprecated",
+    "title": "istanbul (paquete legacy): deprecado en favor de nyc",
+    "summary": "El paquete npm `istanbul` (CLI clásico de cobertura de código) está deprecado; el proyecto Istanbul sigue vivo pero bajo otros paquetes (nyc, istanbul-lib-*).",
+    "description": "El paquete `istanbul` en npm (el CLI original de cobertura de código para JS, versión 0.4.x) fue deprecado por sus propios mantenedores. Esto genera confusión porque el proyecto Istanbul como tal sigue activo y es el motor de cobertura que usa Jest internamente — pero se distribuye ahora vía `nyc` (el CLI) y una familia de paquetes `istanbul-lib-*`/`istanbul-reports` (las librerías internas), no vía el paquete `istanbul` clásico.",
+    "packageName": "istanbul",
+    "ecosystem": "npm",
+    "status": "deprecated",
+    "statusMessage": "This module is no longer maintained, try this instead:\n  npm i nyc\nVisit https://istanbul.js.org/integrations for other alternatives.",
+    "replacement": ["nyc"],
+    "causes": [
+      "Un script de CI viejo todavía invoca el CLI istanbul directamente en vez de nyc.",
+      "Documentación o tutoriales desactualizados siguen recomendando npm install istanbul."
+    ],
+    "solutions": [
+      {
+        "title": "Migrar a nyc",
+        "detail": "npm install --save-dev nyc — mismo motor de cobertura, CLI mantenido activamente, compatible con mocha/tap y cualquier runner que no traiga cobertura integrada."
+      },
+      {
+        "title": "Si usas Jest, no necesitas ninguno de los dos",
+        "detail": "Jest ya integra istanbul internamente (--coverage) sin depender del paquete npm deprecado."
+      }
+    ],
+    "affected": ["istanbul (npm) todas las versiones"],
+    "tags": ["testing", "coverage", "nodejs", "deprecated"],
+    "sources": [
+      {
+        "type": "npm_registry",
+        "url": "https://www.npmjs.com/package/istanbul",
+        "label": "npm registry — istanbul (deprecated)"
+      },
+      {
+        "type": "official_doc",
+        "url": "https://istanbul.js.org/integrations",
+        "label": "istanbul.js.org — integraciones activas del proyecto"
+      }
+    ]
+  },
+  {
+    "slug": "tslint-deprecated",
+    "title": "TSLint: deprecado en favor de ESLint + typescript-eslint",
+    "summary": "TSLint fue discontinuado oficialmente por Palantir; toda la funcionalidad de linting para TypeScript se consolidó en ESLint vía @typescript-eslint.",
+    "description": "Palantir, el mantenedor original de TSLint, anunció en 2019 la discontinuación del proyecto para concentrar esfuerzos en el plugin @typescript-eslint para ESLint, evitando que el ecosistema JS/TS mantenga dos linters paralelos con reglas duplicadas. TSLint no recibe reglas nuevas ni soporte para sintaxis moderna de TypeScript desde entonces.",
+    "packageName": "tslint",
+    "ecosystem": "npm",
+    "status": "deprecated",
+    "statusMessage": "TSLint has been deprecated in favor of ESLint. Please see https://github.com/palantir/tslint/issues/4534 for more information.",
+    "replacement": ["eslint", "@typescript-eslint/eslint-plugin", "@typescript-eslint/parser"],
+    "causes": [
+      "El proyecto arrancó antes de 2019 y nunca migró su configuración de linting.",
+      "tslint.json sigue siendo la única configuración de linting del repo, sin un .eslintrc equivalente."
+    ],
+    "solutions": [
+      {
+        "title": "Migrar con tslint-to-eslint-config",
+        "detail": "npx tslint-to-eslint-config — herramienta oficial de la comunidad que traduce automáticamente la mayoría de reglas de tslint.json a un .eslintrc equivalente."
+      },
+      {
+        "title": "Revisar manualmente las reglas sin equivalente directo",
+        "detail": "Algunas reglas de TSLint no tienen equivalente 1:1 en @typescript-eslint — la herramienta de migración las marca explícitamente para revisión manual."
+      }
+    ],
+    "affected": ["tslint (npm) todas las versiones"],
+    "tags": ["linting", "typescript", "deprecated", "tooling"],
+    "sources": [
+      {
+        "type": "npm_registry",
+        "url": "https://www.npmjs.com/package/tslint",
+        "label": "npm registry — tslint (deprecated)"
+      },
+      {
+        "type": "issue",
+        "url": "https://github.com/palantir/tslint/issues/4534",
+        "label": "palantir/tslint#4534 — anuncio oficial de deprecación"
+      }
+    ]
+  },
+  {
+    "slug": "babel-eslint-deprecated",
+    "title": "babel-eslint: renombrado a @babel/eslint-parser, el paquete viejo ya no recibe updates",
+    "summary": "babel-eslint no es un paquete distinto sin mantenimiento — es el mismo proyecto movido a un nuevo nombre bajo el scope oficial de Babel.",
+    "description": "A diferencia de otras deprecaciones de esta lista, esta es simplemente un cambio de nombre: el equipo de Babel movió `babel-eslint` al scope oficial como `@babel/eslint-parser`. El paquete viejo sigue instalable pero congelado — no recibe soporte para sintaxis nueva de JS/TS ni fixes.",
+    "packageName": "babel-eslint",
+    "ecosystem": "npm",
+    "status": "deprecated",
+    "statusMessage": "babel-eslint is now @babel/eslint-parser. This package will no longer receive updates.",
+    "replacement": ["@babel/eslint-parser"],
+    "causes": [
+      "Un .eslintrc viejo sigue apuntando a parser: 'babel-eslint' en vez del nuevo nombre.",
+      "Una plantilla/boilerplate desactualizada (create-react-app viejo, generadores de scaffolding antiguos) instaló babel-eslint por defecto."
+    ],
+    "solutions": [
+      {
+        "title": "Reemplazar el paquete y actualizar el parser en la config",
+        "detail": "npm uninstall babel-eslint && npm install --save-dev @babel/eslint-parser, luego cambiar parser: 'babel-eslint' a parser: '@babel/eslint-parser' en .eslintrc — requiere también especificar requireConfigFile y babelOptions según la doc oficial."
+      }
+    ],
+    "affected": ["babel-eslint (npm) todas las versiones"],
+    "tags": ["linting", "babel", "eslint", "deprecated"],
+    "sources": [
+      {
+        "type": "npm_registry",
+        "url": "https://www.npmjs.com/package/babel-eslint",
+        "label": "npm registry — babel-eslint (deprecated)"
+      },
+      {
+        "type": "official_doc",
+        "url": "https://www.npmjs.com/package/@babel/eslint-parser",
+        "label": "npm registry — @babel/eslint-parser (paquete activo)"
+      }
+    ]
+  },
+  {
+    "slug": "node-uuid-deprecated",
+    "title": "node-uuid: deprecado y renombrado a uuid",
+    "summary": "El paquete node-uuid fue reemplazado por uuid hace varios años; sigue apareciendo en proyectos viejos y tutoriales desactualizados.",
+    "description": "`node-uuid` fue el paquete original para generar UUIDs en Node.js. El propio autor lo deprecó y continuó el desarrollo bajo el nombre `uuid`, que es el que recibe mantenimiento activo, soporte para UUID v4/v6/v7 y ESM.",
+    "packageName": "node-uuid",
+    "ecosystem": "npm",
+    "status": "deprecated",
+    "statusMessage": "Use uuid module instead",
+    "replacement": ["uuid"],
+    "causes": [
+      "Una dependencia transitiva vieja sigue arrastrando node-uuid en vez de uuid.",
+      "Documentación o un tutorial desactualizado indica instalar node-uuid."
+    ],
+    "solutions": [
+      {
+        "title": "Migrar a uuid",
+        "detail": "npm uninstall node-uuid && npm install uuid — la API cambió de require('node-uuid').v4() a import { v4 as uuidv4 } from 'uuid', revisar el uso exacto en el código."
+      }
+    ],
+    "affected": ["node-uuid (npm) todas las versiones"],
+    "tags": ["nodejs", "deprecated", "utilities"],
+    "sources": [
+      {
+        "type": "npm_registry",
+        "url": "https://www.npmjs.com/package/node-uuid",
+        "label": "npm registry — node-uuid (deprecated)"
+      }
+    ]
+  },
+  {
+    "slug": "momentjs-maintenance-mode",
+    "title": "Moment.js: en modo mantenimiento, el propio equipo recomienda no usarlo en proyectos nuevos",
+    "summary": "Moment.js no está deprecado ni roto, pero sus propios mantenedores lo declararon 'legacy' y recomiendan alternativas modernas para código nuevo, principalmente por su tamaño de bundle y diseño mutable.",
+    "description": "El equipo de Moment.js publicó en su propia documentación oficial que consideran el proyecto 'un proyecto legacy en modo mantenimiento' — sigue recibiendo fixes críticos, pero no features nuevas, y ellos mismos recomiendan no usarlo para proyectos nuevos. Las razones que documentan: el objeto Moment es mutable (fuente común de bugs sutiles), y la librería completa no es tree-shakeable, por lo que siempre agrega su tamaño completo al bundle aunque solo se use una función.",
+    "packageName": "moment",
+    "ecosystem": "npm",
+    "status": "maintenance",
+    "statusMessage": "We now consider Moment to be a legacy project in maintenance mode. It is not dead, but it is indeed done.",
+    "replacement": ["dayjs", "date-fns", "luxon", "Temporal API (nativo, cuando esté disponible)"],
+    "causes": [
+      "El proyecto arrancó cuando Moment era el estándar de facto y nunca se reevaluó la elección.",
+      "Se usa Moment en un proyecto con bundle size sensible (app web con métricas de performance) sin notar el impacto porque nunca se auditó."
+    ],
+    "solutions": [
+      {
+        "title": "Para proyectos nuevos: usar day.js",
+        "detail": "day.js tiene una API deliberadamente muy parecida a Moment (facilita la migración) pero es inmutable y pesa ~2KB contra los ~70KB de Moment con locales."
+      },
+      {
+        "title": "Si necesitas timezones robustos: Luxon",
+        "detail": "Luxon (del mismo autor original de Moment) tiene el mejor soporte de zonas horarias e intervalos de las alternativas modernas."
+      },
+      {
+        "title": "Si el proyecto ya usa Moment de forma estable, no es urgente migrar",
+        "detail": "Moment sigue recibiendo fixes de seguridad críticos. Migrar tiene sentido en refactors grandes o si el bundle size es un problema medido, no como urgencia de seguridad."
+      }
+    ],
+    "affected": ["moment (npm) todas las versiones"],
+    "tags": ["dates", "javascript", "maintenance", "bundle-size"],
+    "sources": [
+      {
+        "type": "official_doc",
+        "url": "https://momentjs.com/docs/#/-project-status/",
+        "label": "momentjs.com — Project Status (declaración oficial de modo mantenimiento)"
+      }
+    ]
+  },
+  {
+    "slug": "nodejs-16-eol",
+    "title": "Node.js 16: fin de soporte (EOL) desde el 11 de septiembre de 2023",
+    "summary": "Node.js 16 dejó de recibir actualizaciones de seguridad; imágenes Docker y pipelines de CI todavía fijados a node:16 quedan expuestos a CVEs del runtime sin parche.",
+    "description": "Node.js sigue un calendario de releases con soporte LTS de aproximadamente 30 meses. La rama 16.x entró en End-of-Life el 11 de septiembre de 2023 según el calendario oficial del proyecto Node.js — desde esa fecha no recibe ningún fix, incluyendo vulnerabilidades críticas descubiertas después en V8, OpenSSL (vendorizado) o el propio runtime de Node. Un Dockerfile con FROM node:16 o un pipeline de CI que fija esa versión sigue funcionando, pero corre con un runtime sin parches de seguridad indefinidamente.",
+    "packageName": "node",
+    "ecosystem": "other",
+    "status": "eol",
+    "statusMessage": "Node.js 16 — End-of-Life: 2023-09-11",
+    "replacement": ["Node.js 20 LTS", "Node.js 22 LTS"],
+    "causes": [
+      "Un Dockerfile fija FROM node:16 (o una tag equivalente) y nunca se actualizó tras el EOL.",
+      "Un pipeline de CI/CD especifica node-version: 16 en su configuración (GitHub Actions, GitLab CI) de forma estática."
+    ],
+    "solutions": [
+      {
+        "title": "Actualizar a la LTS activa más reciente",
+        "detail": "Node 20 o 22 (verificar el calendario oficial de Node.js para la LTS vigente al momento de migrar) — revisar el CHANGELOG de breaking changes entre versiones mayores antes de saltar directo."
+      },
+      {
+        "title": "Fijar la versión de Node explícitamente en engines de package.json",
+        "detail": "Agregar \"engines\": { \"node\": \">=20\" } ayuda a que CI y otros desarrolladores detecten el desfase temprano, en vez de descubrirlo por un CVE sin parchear."
+      }
+    ],
+    "affected": ["Node.js 16.x (todas las versiones)"],
+    "tags": ["nodejs", "eol", "docker", "ci-cd"],
+    "sources": [
+      {
+        "type": "official_doc",
+        "url": "https://github.com/nodejs/Release/blob/main/README.md",
+        "label": "nodejs/Release — calendario oficial de soporte y EOL"
+      },
+      {
+        "type": "official_doc",
+        "url": "https://nodejs.org/en/about/previous-releases",
+        "label": "nodejs.org — releases anteriores y fechas de EOL"
+      }
+    ]
+  }
+]
